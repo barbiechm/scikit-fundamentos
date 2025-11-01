@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe: Scikit-learn y ML Supervisado</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            margin: 40px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 40px; /* Más padding horizontal */
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05); /* Sombra sutil */
+        }
+        p {
+            text-align: justify;
+        }
+        ul, ol {
+            padding-left: 40px;
+        }
+        
+        /* --- ESTILOS DE ENCABEZADO --- */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        h2 {
+            font-size: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 40px; /* Más espacio entre secciones */
+        }
+        h3 {
+            font-size: 18px;
+            font-style: italic;
+            margin-top: 25px;
+        }
+
+        /* --- ESTILOS DEL ÍNDICE DINÁMICO --- */
+        .toc {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            padding: 10px 20px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+            font-style: normal; /* Quitamos la cursiva para el título del índice */
+            margin-top: 5px;
+        }
+        .toc ul {
+            list-style-type: none; /* Quitamos las viñetas */
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        .toc li a {
+            text-decoration: none; /* Quitamos el subrayado */
+            color: #0056b3; /* Un azul más profesional */
+            font-weight: bold;
+        }
+        .toc li a:hover {
+            text-decoration: underline; /* Subrayado solo al pasar el mouse */
+            color: #000;
+        }
+
+        /* --- ESTILOS PARA BLOQUES DE CÓDIGO --- */
+        pre {
+            background-color: #eee;
+            border: 1px solid #ddd;
+            padding: 10px;
+            overflow-x: auto; /* Para scroll horizontal si el código es largo */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e8e8e8;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* --- ESTILOS DE BIBLIOGRAFÍA Y ENLACES --- */
+        .fuentes ul {
+            list-style-type: disc;
+        }
+        .fuentes a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+        .fuentes a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ESTILOS DEL PIE DE PÁGINA --- */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-size: 14px;
+            color: #777;
+        }
+        .footer a {
+            color: #555;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+            color: #000;
+        }
+    </style>
+</head>
+<body id="top"> <div class="container">
+        
+        <div class="header">
+            <h1>Informe Académico</h1>
+            <p><strong>Nombre:</strong>Barbara Chacin</p>
+            <p><strong>Cédula:</strong> 31692193</p>
+            <p><strong>Asignatura:</strong> Inteligencia artificial</p>
+            <p><strong>Fecha:</strong> 31 de Octubre de 2025</p>
+        </div>
+
+        <div class="toc">
+            <h3>Índice de Contenido</h3>
+            <ul>
+                <li><a href="#intro">Introducción a Scikit-learn</a></li>
+                <li><a href="#filosofia">1. La Filosofía de Scikit-learn: Simplicidad y Consistencia</a></li>
+                <li><a href="#proceso-ml">2. El Flujo de Trabajo Estándar de Machine Learning con Scikit-learn</a></li>
+                <li><a href="#clasificacion">3. Ejemplo Práctico 1: Clasificación (Predicción de Categorías)</a>
+                    <ul>
+                        <li><a href="#pasos-clasificacion">3.1. Pasos para la Clasificación</a></li>
+                        <li><a href="#ejemplo-iris">3.2. Código de Ejemplo: Dataset Iris</a></li>
+                    </ul>
+                </li>
+                <li><a href="#regresion">4. Ejemplo Práctico 2: Regresión (Predicción de Valores Continuos)</a>
+                    <ul>
+                        <li><a href="#pasos-regresion">4.1. Pasos para la Regresión</a></li>
+                        <li><a href="#ejemplo-casas">4.2. Código de Ejemplo: Precios de Viviendas Simplificado</a></li>
+                    </ul>
+                </li>
+                <li><a href="#preprocesamiento">5. Preprocesamiento de Datos (Un Paso Esencial)</a>
+                    <ul>
+                        <li><a href="#escalado">5.1. Escalado de Características</a></li>
+                        <li><a href="#ejemplo-escalado">5.2. Código de Ejemplo: Escalado con StandardScaler</a></li>
+                    </ul>
+                </li>
+                <li><a href="#conclusion">6. Conclusión</a></li>
+                <li><a href="#fuentes">7. Fuentes y Bibliografía</a></li>
+            </ul>
+        </div>
+        <h2 id="intro">Introducción a Scikit-learn</h2>
+        <p>
+            <strong>Scikit-learn</strong> es una de las librerías de Machine Learning (ML) más populares y potentes para Python. Construida sobre las bases de <code>NumPy</code>, <code>SciPy</code> y <code>Matplotlib</code>, Scikit-learn proporciona una vasta colección de algoritmos eficientes para tareas de ML supervisado y no supervisado, así como herramientas para el preprocesamiento de datos y la evaluación de modelos. Su éxito radica en su **diseño simple, consistente y bien documentado**, que permite a principiantes y expertos implementar soluciones de ML con relativamente pocas líneas de código.
+        </p>
+
+        <h2 id="filosofia">1. La Filosofía de Scikit-learn: Simplicidad y Consistencia</h2>
+        <p>
+            La fuerza de Scikit-learn reside en su API unificada. Independientemente del algoritmo que se utilice (Clasificación, Regresión, Clustering, etc.), los pasos básicos para usar un modelo son siempre los mismos:
+        </p>
+        <ol>
+            <li><strong>Instanciar el modelo:</strong> <code>model = NombreDelModelo()</code></li>
+            <li><strong>Entrenar el modelo:</strong> <code>model.fit(X_entrenamiento, y_entrenamiento)</code></li>
+            <li><strong>Hacer predicciones:</strong> <code>predicciones = model.predict(X_test)</code></li>
+            <li><strong>Evaluar el modelo:</strong> <code>accuracy = metrics.accuracy_score(y_test, predicciones)</code></li>
+        </ol>
+        <p>
+            Esta consistencia facilita el aprendizaje, la experimentación y el intercambio de código entre diferentes proyectos y algoritmos.
+        </p>
+
+        <h2 id="proceso-ml">2. El Flujo de Trabajo Estándar de Machine Learning con Scikit-learn</h2>
+        <p>
+            Antes de sumergirnos en ejemplos, es crucial entender el flujo de trabajo típico:
+        </p>
+        <ol>
+            <li><strong>Carga de Datos:</strong> Obtener los datos (CSV, SQL, etc.).</li>
+            <li><strong>Preprocesamiento/Limpieza de Datos:</strong> Preparar los datos para el modelo (manejar valores faltantes, escalar, codificar categorías).</li>
+            <li><strong>División de Datos:</strong> Separar el dataset en conjuntos de entrenamiento y prueba (<code>train_test_split</code>).</li>
+            <li><strong>Selección del Modelo:</strong> Elegir el algoritmo de ML adecuado para la tarea (Clasificación, Regresión, etc.).</li>
+            <li><strong>Entrenamiento del Modelo:</strong> El modelo "aprende" de los datos de entrenamiento (método <code>.fit()</code>).</li>
+            <li><strong>Predicción:</strong> Usar el modelo entrenado para hacer predicciones sobre datos nuevos (método <code>.predict()</code>).</li>
+            <li><strong>Evaluación del Modelo:</strong> Medir el rendimiento del modelo utilizando métricas relevantes.</li>
+        </ol>
+
+        <h2 id="clasificacion">3. Ejemplo Práctico 1: Clasificación (Predicción de Categorías)</h2>
+        <p>
+            La clasificación es una tarea de ML supervisado donde el objetivo es predecir una **categoría discreta** (o etiqueta) para una nueva entrada. Por ejemplo, predecir si un correo es "spam" o "no spam", o identificar si una imagen contiene un "gato" o un "perro".
+        </p>
+
+        <h3 id="pasos-clasificacion">3.1. Pasos para la Clasificación</h3>
+        <p>
+            En este ejemplo, usaremos un clasificador simple para el famoso dataset Iris, que clasifica flores en 3 especies basándose en medidas de sus pétalos y sépalos.
+        </p>
+        
+        <h3 id="ejemplo-iris">3.2. Código de Ejemplo: Dataset Iris</h3>
+        <pre><code class="language-python">
+# 1. Importar librerías necesarias
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier # Usaremos un Árbol de Decisión
+from sklearn.metrics import accuracy_score
+
+# 2. Cargar el dataset (Scikit-learn tiene algunos datasets de ejemplo)
+iris = load_iris()
+X = iris.data  # Características (medidas de pétalos y sépalos)
+y = iris.target # Etiquetas (especie de la flor: 0, 1, 2)
+
+# 3. Dividir los datos en conjuntos de entrenamiento y prueba
+# test_size=0.3 significa que el 30% de los datos se usará para probar
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# 4. Instanciar el modelo (crear una instancia del clasificador)
+model = DecisionTreeClassifier(random_state=42)
+
+# 5. Entrenar el modelo con los datos de entrenamiento
+model.fit(X_train, y_train)
+
+# 6. Hacer predicciones sobre el conjunto de prueba
+y_pred = model.predict(X_test)
+
+# 7. Evaluar el rendimiento del modelo
+precision = accuracy_score(y_test, y_pred)
+print(f"Precisión del modelo de clasificación: {precision:.2f}")
+
+# Ejemplo de predicción con nuevos datos (sin etiqueta)
+# Suponemos nuevas medidas de una flor: [longitud_sepalo, anchura_sepalo, longitud_petalo, anchura_petalo]
+nueva_flor = [[5.1, 3.5, 1.4, 0.2]] # Estas medidas se parecen a una Iris Setosa (clase 0)
+prediccion_nueva = model.predict(nueva_flor)
+print(f"Predicción para la nueva flor: {iris.target_names[prediccion_nueva[0]]}")
+        </code></pre>
+
+        <h2 id="regresion">4. Ejemplo Práctico 2: Regresión (Predicción de Valores Continuos)</h2>
+        <p>
+            La regresión es otra tarea de ML supervisado, pero el objetivo es predecir un **valor numérico continuo**, no una categoría. Por ejemplo, predecir el precio de una casa, la temperatura del día siguiente o la demanda de un producto.
+        </p>
+
+        <h3 id="pasos-regresion">4.1. Pasos para la Regresión</h3>
+        <p>
+            Aquí usaremos una regresión lineal simple para predecir un valor continuo basándonos en una o más características.
+        </p>
+
+        <h3 id="ejemplo-casas">4.2. Código de Ejemplo: Precios de Viviendas Simplificado</h3>
+        <pre><code class="language-python">
+# 1. Importar librerías necesarias
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression # Usaremos Regresión Lineal
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 2. Generar datos de ejemplo simplificados (precio de casa basado en tamaño)
+# X: Tamaño de la casa en m^2 (característica)
+# y: Precio de la casa en miles (valor continuo a predecir)
+X = np.array([[60], [80], [100], [120], [140], [160], [180], [200]])
+y = np.array([150, 200, 250, 300, 350, 400, 450, 500])
+
+# 3. Dividir los datos
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# 4. Instanciar el modelo
+model = LinearRegression()
+
+# 5. Entrenar el modelo
+model.fit(X_train, y_train)
+
+# 6. Hacer predicciones
+y_pred = model.predict(X_test)
+
+# 7. Evaluar el rendimiento del modelo
+# Error Cuadrático Medio (MSE): mide el promedio de los cuadrados de los errores
+mse = mean_squared_error(y_test, y_pred)
+# R^2 Score: qué tan bien se ajustan las predicciones al valor real (0 a 1, siendo 1 perfecto)
+r2 = r2_score(y_test, y_pred)
+
+print(f"Error Cuadrático Medio (MSE): {mse:.2f}")
+print(f"R^2 Score: {r2:.2f}")
+
+# Ejemplo de predicción con nuevos datos
+nuevo_tamano_casa = [[110]] # Una casa de 110 m^2
+precio_predicho = model.predict(nuevo_tamano_casa)
+print(f"Precio predicho para una casa de 110m^2: ${precio_predicho[0]:.2f} mil")
+        </code></pre>
+
+        <h2 id="preprocesamiento">5. Preprocesamiento de Datos (Un Paso Esencial)</h2>
+        <p>
+            Antes de entrenar un modelo, casi siempre es necesario "limpiar" y "preparar" los datos. Scikit-learn ofrece una amplia gama de herramientas para esto.
+        </p>
+        <p>
+            Una técnica común es el <strong>escalado de características</strong>, que asegura que todas las variables de entrada tengan la misma escala, evitando que una característica con valores más grandes domine al modelo.
+        </p>
+
+        <h3 id="escalado">5.1. Escalado de Características</h3>
+        <p>
+            El <code>StandardScaler</code> es una técnica popular que transforma los datos para que tengan una media de 0 y una desviación estándar de 1.
+        </p>
+
+        <h3 id="ejemplo-escalado">5.2. Código de Ejemplo: Escalado con StandardScaler</h3>
+        <pre><code class="language-python">
+# 1. Importar la librería
+from sklearn.preprocessing import StandardScaler
+import numpy as np
+
+# 2. Datos de ejemplo (ej. edades y salarios)
+datos = np.array([[25, 30000],
+                  [45, 90000],
+                  [30, 45000],
+                  [50, 120000]])
+
+# 3. Instanciar el escalador
+scaler = StandardScaler()
+
+# 4. Ajustar y transformar los datos (ajusta la media y desviación estándar, luego escala)
+datos_escalados = scaler.fit_transform(datos)
+
+print("Datos Originales:")
+print(datos)
+print("\nDatos Escalados (Media 0, Desviación Estándar 1):")
+print(datos_escalados)
+        </code></pre>
+
+        <h2 id="conclusion">6. Conclusión</h2>
+        <p>
+            Scikit-learn se ha consolidado como una herramienta indispensable en el ecosistema de Machine Learning de Python. Su API intuitiva y la amplia gama de algoritmos y utilidades que ofrece la hacen ideal tanto para prototipado rápido como para despliegues en producción. Comprender su filosofía y cómo aplicar sus clases y métodos es un paso fundamental para cualquier profesional o entusiasta que desee trabajar con Machine Learning.
+        </p>
+
+        <h2 id="fuentes">7. Fuentes y Bibliografía</h2>
+        <div class="fuentes">
+            <ul>
+                <li>Géron, A. (2019). <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em> (2nd ed.). O'Reilly Media.</li>
+                <li>Müller, A. C., & Guido, S. (2016). <em>Introduction to Machine Learning with Python: A Guide for Data Scientists</em>. O'Reilly Media.</li>
+                <li>
+                    <a href="https://scikit-learn.org/stable/index.html" target="_blank">
+                        Documentación oficial de Scikit-learn
+                    </a> (Consulta: 24 de octubre de 2025)
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <p><a href="#top">Volver al inicio</a></p>
+            <p>Fin del Informe.</p>
+        </div>
+    </div>
+
+</body>
+</html>
